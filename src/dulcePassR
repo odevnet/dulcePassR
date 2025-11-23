@@ -1,0 +1,9 @@
+#!/bin/bash
+# Author: Oscar - oscardev.net
+
+mount -o remount,rw /
+
+# Launch actual bash on a TTY, not as PID 1
+# and execute the complete logic in that environment
+exec /bin/bash -c "/usr/local/sbin/dulcePassR.logic"
+

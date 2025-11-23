@@ -1,0 +1,31 @@
+#!/bin/bash
+set -e
+
+
+# Ensure correct permissions on installed script
+chmod 755 /usr/local/sbin/dulcePassR || true
+chmod 755 /usr/local/sbin/dulcePassR.logic || true
+chown root:root /usr/local/sbin/dulcePassR || true
+chown root:root /usr/local/sbin/dulcePassR.logic || true
+
+cat <<'EOM'
+
+
+Installation completed: dulcePassR was successfully installed at /usr/local/sbin/dulcePassR
+
+To use it when you cannot log in:
+1. Reboot your system.
+2. In the GRUB menu, select the boot entry, press 'e', and add at the end of the linux line (remove 'quiet splash'):
+init=/usr/local/sbin/dulcePassR
+3. Press Ctrl+X or F10 to boot using the script.
+
+
+IMPORTANT: No permanent GRUB entry is created. 
+Protect your GRUB with a password if the computer has physical access by third parties.
+
+
+EOM
+
+
+exit 0
+

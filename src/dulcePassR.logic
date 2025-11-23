@@ -1,0 +1,86 @@
+#!/bin/bash
+set -e
+
+RED="\e[91m"
+GREEN="\e[92m"
+YELLOW="\e[93m"
+BLUE="\e[94m"
+RESET="\e[0m"
+BOLD="\e[1m"
+
+clear
+echo -e "${BLUE}${BOLD}=============================================="
+echo -e "    dulcePassR - dulce Password Recovery    "
+echo -e "==============================================${RESET}"
+echo
+
+mount -o remount,rw /
+
+echo -e "${YELLOW}Available users:${RESET}"
+for u in /home/*; do
+    [ -d "$u" ] || continue
+    name=$(basename "$u")
+    echo " - $name"
+done
+echo
+
+while true; do
+    read -rp "Enter username (or type 'exit'): " USER
+
+    if [[ "$USER" == "exit" ]]; then
+        echo -e "${GREEN}Returning to GRUB...${RESET}"
+        sleep 1
+        exec /sbin/init
+    fi
+
+    if [[ ! -d "/home/$USER" ]]; then
+        echo -e "${RED}Invalid username. Try again.${RESET}"
+        continue
+    fi
+
+    break
+done
+
+echo
+echo -e "${BLUE}${BOLD}Password reset for user '${USER}'${RESET}"
+
+while true; do
+    read -s -p "New password: " PASS1
+    echo
+    read -s -p "Repeat password: " PASS2
+    echo
+
+    if [[ "$PASS1" == "$PASS2" ]]; then
+        echo "$USER:$PASS1" | chpasswd
+        echo -e "${GREEN}Password updated successfully for '${USER}'.${RESET}"
+        break
+    else
+        echo -e "${RED}Passwords do not match. Try again.${RESET}"
+    fi
+done
+
+echo
+echo -e "${BOLD}What do you want to do now?${RESET}"
+echo -e "  1) Reboot system"
+echo -e "  2) Exit to GRUB menu"
+echo
+
+read -rp "Select an option (1/2): " OPT
+
+case "$OPT" in
+    1)
+        echo -e "${YELLOW}Rebooting...${RESET}"
+        sleep 1
+        exec /sbin/init
+        ;;
+    2)
+        echo -e "${GREEN}Returning to GRUB...${RESET}"
+        sleep 1
+        exec /sbin/init
+        ;;
+    *)
+        echo -e "${RED}Invalid option. Rebooting by default...${RESET}"
+        sleep 1
+        exec /sbin/init
+        ;;
+esac

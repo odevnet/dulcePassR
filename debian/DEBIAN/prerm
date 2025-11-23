@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+# No special action required; leave files to be removed by dpkg
+exit 0

@@ -1,0 +1,8 @@
+Package: dulcepassr
+Version: 1.0
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: Oscar <contacto@oscardev.net>
+Depends: adduser
+Description: dulcePassR - Password recovery for MX Linux and Debian-based systems. A small recovery assistant to reset user passwords when access is lost. Use from GRUB with init=/usr/local/sbin/dulcePassR
